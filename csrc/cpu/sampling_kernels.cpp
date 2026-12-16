@@ -6,6 +6,13 @@
 template <typename scalar_t>
 using SelectedSamplingImpl =
     cpu_sampling::SamplingImpl<cpu_utils::ISA::NEON, scalar_t>;
+#elif defined(__powerpc64__) && defined(__VSX__) && \
+    defined(__LITTLE_ENDIAN__)
+  #include "sampling/vsx.h"
+
+template <typename scalar_t>
+using SelectedSamplingImpl =
+    cpu_sampling::SamplingImpl<cpu_utils::ISA::VSX, scalar_t>;
 #else
   #include "sampling/vec.h"
 
